@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoho Social - Connect with friends and colleagues</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --zoho-blue: #2a5ca7;
+            --zoho-light-blue: #e8f0fe;
+            --zoho-dark-blue: #1a3e72;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .search-bar {
+            background-color: #f0f2f5;
+            border-radius: 50px;
+        }
+        
+        .search-bar:focus-within {
+            background-color: white;
+            box-shadow: 0 0 0 2px var(--zoho-blue);
+        }
+        
+        .icon-button {
+            color: #65676b;
+            position: relative;
+        }
+        
+        .icon-button:hover {
+            background-color: #f0f2f5;
+            border-radius: 8px;
+        }
+        
+        .active-icon {
+            color: var(--zoho-blue);
+            border-bottom: 3px solid var(--zoho-blue);
+        }
+        
+        .story {
+            height: 200px;
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .story:hover {
+            transform: scale(1.02);
+        }
+        
+        .story-user {
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+            border: 3px solid var(--zoho-blue);
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+        
+        .post {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .post-options:hover {
+            background-color: #f0f2f5;
+            border-radius: 50%;
+        }
+        
+        .reaction-button:hover {
+            background-color: #f0f2f5;
+            border-radius: 5px;
+        }
+        
+        .online-indicator {
+            height: 12px;
+            width: 12px;
+            background-color: #31a24c;
+            border-radius: 50%;
+            border: 2px solid white;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+        }
+        
+        .create-post {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .post-input {
+            background-color: #f0f2f5;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        
+        .post-input:hover {
+            background-color: #e4e6e9;
+        }
+        
+        .sponsor-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .contact {
+            transition: background-color 0.2s;
+        }
+        
+        .contact:hover {
+            background-color: #f0f2f5;
+        }
+        
+        .notification-badge {
+            background-color: #e41e3f;
+            color: white;
+            font-size: 10px;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+        
+        .zoho-gradient {
+            background: linear-gradient(135deg, #2a5ca7 0%, #1a3e72 100%);
+        }
+        
+        .sidebar-item:hover {
+            background-color: #f0f2f5;
+            border-radius: 8px;
+        }
+        
+        .sidebar-item.active {
+            background-color: #e8f0fe;
+            border-radius: 8px;
+            color: var(--zoho-blue);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navbar -->
+    <div class="navbar fixed top-0 left-0 right-0 z-50 h-14 flex items-center px-4">
+        <div class="flex items-center w-full">
+            <!-- Logo -->
+            <div class="flex items-center mr-4">
+                <div class="zoho-gradient text-white font-bold text-2xl px-2 py-1 rounded mr-2">
+                    Z
+                </div>
+                <span class="text-xl font-semibold text-gray-800">Zoho Social</span>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="flex-1 max-w-md">
+                <div class="search-bar flex items-center px-3 py-2">
+                    <i class="fas fa-search text-gray-500 mr-2"></i>
+                    <input type="text" placeholder="Search Zoho Social" class="bg-transparent border-none outline-none w-full text-gray-700">
+                </div>
+            </div>
+            
+            <!-- Main Icons -->
+            <div class="flex items-center ml-4 space-x-1">
+                <div class="icon-button p-3 active-icon">
+                    <i class="fas fa-home text-xl"></i>
+                </div>
+                <div class="icon-button p-3 relative">
+                    <i class="fas fa-user-friends text-xl"></i>
+                </div>
+                <div class="icon-button p-3 relative">
+                    <i class="fas fa-tv text-xl"></i>
+                </div>
+                <div class="icon-button p-3 relative">
+                    <i class="fas fa-store text-xl"></i>
+                </div>
+                <div class="icon-button p-3 relative">
+                    <i class="fas fa-users text-xl"></i>
+                </div>
+            </div>
+            
+            <!-- Right Icons -->
+            <div class="flex items-center ml-auto space-x-2">
+                <div class="icon-button p-2 rounded-full bg-gray-200">
+                    <i class="fas fa-bell text-xl relative">
+                        <span class="notification-badge">5</span>
+                    </i>
+                </div>
+                <div class="icon-button p-2 rounded-full bg-gray-200">
+                    <i class="fas fa-comment-dots text-xl relative">
+                        <span class="notification-badge">3</span>
+                    </i>
+                </div>
+                <div class="icon-button p-2 rounded-full bg-gray-200">
+                    <i class="fas fa-caret-down text-xl"></i>
+                </div>
+                
+                <!-- Profile Picture -->
+                <div class="ml-2 relative">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" class="h-8 w-8 rounded-full object-cover">
+                    <div class="online-indicator"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="flex pt-14">
+        <!-- Left Sidebar -->
+        <div class="w-1/4 fixed left-0 top-14 h-screen overflow-y-auto p-4 hidden md:block">
+            <div class="mb-4">
+                <div class="sidebar-item active flex items-center p-2 mb-1 cursor-pointer">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" class="h-8 w-8 rounded-full object-cover mr-3">
+                    <span class="font-medium">Your Profile</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 mb-1 cursor-pointer">
+                    <i class="fas fa-user-friends text-blue-500 text-xl w-8 mr-3 text-center"></i>
+                    <span>Friends</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 mb-1 cursor-pointer">
+                    <i class="fas fa-clock text-blue-500 text-xl w-8 mr-3 text-center"></i>
+                    <span>Memories</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 mb-1 cursor-pointer">
+                    <i class="fas fa-bookmark text-blue-500 text-xl w-8 mr-3 text-center"></i>
+                    <span>Saved</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 mb-1 cursor-pointer">
+                    <i class="fas fa-flag text-blue-500 text-xl w-8 mr-3 text-center"></i>
+                    <span>Pages</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 mb-1 cursor-pointer">
+                    <i class="fas fa-calendar-alt text-blue-500 text-xl w-8 mr-3 text-center"></i>
+                    <span>Events</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 mb-1 cursor-pointer">
+                    <i class="fas fa-users text-blue-500 text-xl w-8 mr-3 text-center"></i>
+                    <span>Groups</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 mb-1 cursor-pointer">
+                    <i class="fas fa-video text-blue-500 text-xl w-8 mr-3 text-center"></i>
+                    <span>Watch</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 mb-1 cursor-pointer">
+                    <i class="fas fa-shopping-bag text-blue-500 text-xl w-8 mr-3 text-center"></i>
+                    <span>Marketplace</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 mb-1 cursor-pointer">
+                    <i class="fas fa-newspaper text-blue-500 text-xl w-8 mr-3 text-center"></i>
+                    <span>News</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 mb-1 cursor-pointer">
+                    <i class="fas fa-gamepad text-blue-500 text-xl w-8 mr-3 text-center"></i>
+                    <span>Gaming</span>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-300 pt-3">
+                <h3 class="font-semibold text-gray-500 mb-2">Your Shortcuts</h3>
+                <div class="sidebar-item flex items-center p-2 mb-1 cursor-pointer">
+                    <img src="https://via.placeholder.com/40" alt="Group" class="h-8 w-8 rounded-md object-cover mr-3">
+                    <span>Zoho Developers</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 mb-1 cursor-pointer">
+                    <img src="https://via.placeholder.com/40" alt="Group" class="h-8 w-8 rounded-md object-cover mr-3">
+                    <span>Zoho Designers</span>
+                </div>
+                <div class="sidebar-item flex items-center p-2 mb-1 cursor-pointer">
+                    <img src="https://via.placeholder.com/40" alt="Group" class="h-8 w-8 rounded-md object-cover mr-3">
+                    <span>Zoho Marketing</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Feed -->
+        <div class="w-full md:w-2/4 mx-auto p-4">
+            <!-- Stories -->
+            <div class="grid grid-cols-4 gap-2 mb-4">
+                <div class="story bg-gradient-to-r from-purple-500 to-pink-500 relative">
+                    <div class="absolute bottom-0 left-0 right-0 p-3 text-white">
+                        <div class="font-semibold">Create Story</div>
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                            <div class="bg-white text-blue-500 rounded-full p-2">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="story" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.6)), url('https://source.unsplash.com/random/300x400?1')">
+                    <div class="story-user" style="background-image: url('https://randomuser.me/api/portraits/women/44.jpg')"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-3 text-white">
+                        <div class="font-semibold">Sarah Johnson</div>
+                    </div>
+                </div>
+                <div class="story" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.6)), url('https://source.unsplash.com/random/300x400?2')">
+                    <div class="story-user" style="background-image: url('https://randomuser.me/api/portraits/men/22.jpg')"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-3 text-white">
+                        <div class="font-semibold">Michael Chen</div>
+                    </div>
+                </div>
+                <div class="story" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.6)), url('https://source.unsplash.com/random/300x400?3')">
+                    <div class="story-user" style="background-image: url('https://randomuser.me/api/portraits/women/33.jpg')"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-3 text-white">
+                        <div class="font-semibold">Emma Wilson</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Create Post -->
+            <div class="create-post p-4 mb-4">
+                <div class="flex items-center mb-3">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" class="h-10 w-10 rounded-full object-cover mr-2">
+                    <div class="post-input flex-1 px-4 py-2" onclick="focusPostInput()">
+                        <span class="text-gray-500">What's on your mind, John?</span>
+                    </div>
+                </div>
+                <div class="border-t border-gray-300 pt-3 flex justify-between">
+                    <button class="flex items-center justify-center text-gray-600 font-medium px-2 py-1 rounded-md hover:bg-gray-100 flex-1">
+                        <i class="fas fa-video text-red-500 mr-2"></i> Live Video
+                    </button>
+                    <button class="flex items-center justify-center text-gray-600 font-medium px-2 py-1 rounded-md hover:bg-gray-100 flex-1">
+                        <i class="fas fa-images text-green-500 mr-2"></i> Photo/Video
+                    </button>
+                    <button class="flex items-center justify-center text-gray-600 font-medium px-2 py-1 rounded-md hover:bg-gray-100 flex-1">
+                        <i class="fas fa-smile text-yellow-500 mr-2"></i> Feeling/Activity
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Posts -->
+            <div class="post p-4 mb-4">
+                <div class="flex justify-between items-center mb-3">
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profile" class="h-10 w-10 rounded-full object-cover mr-2">
+                        <div>
+                            <div class="font-semibold">Sarah Johnson</div>
+                            <div class="text-gray-500 text-sm">Yesterday at 4:30 PM · <i class="fas fa-globe-americas"></i></div>
+                        </div>
+                    </div>
+                    <div class="post-options p-2 cursor-pointer">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    Just finished this amazing project using Zoho Creator! The platform makes it so easy to build custom business applications without needing to write much code. Highly recommend it to anyone looking to streamline their workflows.
+                </div>
+                <div class="mb-3">
+                    <img src="https://source.unsplash.com/random/800x400?office" alt="Post" class="w-full rounded-lg">
+                </div>
+                <div class="flex justify-between text-gray-500 mb-2 px-2">
+                    <div class="flex items-center">
+                        <div class="bg-blue-500 text-white rounded-full p-1 mr-1">
+                            <i class="fas fa-thumbs-up text-xs"></i>
+                        </div>
+                        <span>24</span>
+                    </div>
+                    <div>
+                        <span class="mr-3">5 comments</span>
+                        <span>2 shares</span>
+                    </div>
+                </div>
+                <div class="border-t border-gray-300 pt-2 flex justify-between">
+                    <button class="reaction-button flex items-center justify-center text-gray-600 font-medium px-2 py-1 rounded-md flex-1">
+                        <i class="fas fa-thumbs-up mr-2"></i> Like
+                    </button>
+                    <button class="reaction-button flex items-center justify-center text-gray-600 font-medium px-2 py-1 rounded-md flex-1">
+                        <i class="fas fa-comment mr-2"></i> Comment
+                    </button>
+                    <button class="reaction-button flex items-center justify-center text-gray-600 font-medium px-2 py-1 rounded-md flex-1">
+                        <i class="fas fa-share mr-2"></i> Share
+                    </button>
+                </div>
+            </div>
+            
+            <div class="post p-4 mb-4">
+                <div class="flex justify-between items-center mb-3">
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Profile" class="h-10 w-10 rounded-full object-cover mr-2">
+                        <div>
+                            <div class="font-semibold">Michael Chen</div>
+                            <div class="text-gray-500 text-sm">2 hrs ago · <i class="fas fa-user-friends"></i></div>
+                        </div>
+                    </div>
+                    <div class="post-options p-2 cursor-pointer">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    Exciting news! Our team just won the Zoho Hackathon with our innovative integration between Zoho CRM and Zoho Desk. The seamless connectivity between Zoho products is truly game-changing for customer support workflows.
+                </div>
+                <div class="mb-3 bg-gray-100 p-3 rounded-lg">
+                    <div class="flex">
+                        <div class="bg-blue-100 p-2 rounded-lg mr-3">
+                            <i class="fas fa-trophy text-blue-500 text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Zoho Hackathon 2023 Winners</div>
+                            <div class="text-gray-500 text-sm">zoho.com/hackathon</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between text-gray-500 mb-2 px-2">
+                    <div class="flex items-center">
+                        <div class="bg-blue-500 text-white rounded-full p-1 mr-1">
+                            <i class="fas fa-thumbs-up text-xs"></i>
+                        </div>
+                        <span>42</span>
+                    </div>
+                    <div>
+                        <span class="mr-3">8 comments</span>
+                        <span>5 shares</span>
+                    </div>
+                </div>
+                <div class="border-t border-gray-300 pt-2 flex justify-between">
+                    <button class="reaction-button flex items-center justify-center text-gray-600 font-medium px-2 py-1 rounded-md flex-1">
+                        <i class="fas fa-thumbs-up mr-2"></i> Like
+                    </button>
+                    <button class="reaction-button flex items-center justify-center text-gray-600 font-medium px-2 py-1 rounded-md flex-1">
+                        <i class="fas fa-comment mr-2"></i> Comment
+                    </button>
+                    <button class="reaction-button flex items-center justify-center text-gray-600 font-medium px-2 py-1 rounded-md flex-1">
+                        <i class="fas fa-share mr-2"></i> Share
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Sidebar -->
+        <div class="w-1/4 fixed right-0 top-14 h-screen overflow-y-auto p-4 hidden lg:block">
+            <!-- Sponsored -->
+            <div class="sponsor-card p-3 mb-4">
+                <h3 class="font-semibold text-gray-500 mb-3">Sponsored</h3>
+                <div class="flex items-center mb-3 cursor-pointer">
+                    <img src="https://via.placeholder.com/150x100" alt="Ad" class="h-20 w-28 rounded-md object-cover mr-3">
+                    <div>
+                        <div class="font-medium">Zoho One</div>
+                        <div class="text-gray-500 text-sm">zoho.com/one</div>
+                    </div>
+                </div>
+                <div class="flex items-center cursor-pointer">
+                    <img src="https://via.placeholder.com/150x100" alt="Ad" class="h-20 w-28 rounded-md object-cover mr-3">
+                    <div>
+                        <div class="font-medium">Zoho Workplace</div>
+                        <div class="text-gray-500 text-sm">zoho.com/workplace</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Birthdays -->
+            <div class="sponsor-card p-3 mb-4">
+                <div class="flex items-center">
+                    <i class="fas fa-birthday-cake text-blue-500 mr-2"></i>
+                    <h3 class="font-semibold text-gray-500">
+                        <span class="font-normal">Birthdays</span>
+                    </h3>
+                </div>
+                <div class="mt-2">
+                    <span class="font-medium">Emma Wilson</span> and <span class="font-medium">2 others</span> have birthdays today.
+                </div>
+            </div>
+            
+            <!-- Contacts -->
+            <div class="sponsor-card p-3">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-semibold text-gray-500">Contacts</h3>
+                    <div class="flex space-x-2">
+                        <i class="fas fa-video text-gray-500 cursor-pointer p-1"></i>
+                        <i class="fas fa-search text-gray-500 cursor-pointer p-1"></i>
+                        <i class="fas fa-ellipsis-h text-gray-500 cursor-pointer p-1"></i>
+                    </div>
+                </div>
+                
+                <div class="space-y-2">
+                    <div class="contact flex items-center p-2 rounded-md cursor-pointer">
+                        <div class="relative mr-3">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Contact" class="h-8 w-8 rounded-full object-cover">
+                            <div class="online-indicator"></div>
+                        </div>
+                        <span>Sarah Johnson</span>
+                    </div>
+                    <div class="contact flex items-center p-2 rounded-md cursor-pointer">
+                        <div class="relative mr-3">
+                            <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Contact" class="h-8 w-8 rounded-full object-cover">
+                            <div class="online-indicator"></div>
+                        </div>
+                        <span>Michael Chen</span>
+                    </div>
+                    <div class="contact flex items-center p-2 rounded-md cursor-pointer">
+                        <div class="relative mr-3">
+                            <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Contact" class="h-8 w-8 rounded-full object-cover">
+                        </div>
+                        <span>Emma Wilson</span>
+                    </div>
+                    <div class="contact flex items-center p-2 rounded-md cursor-pointer">
+                        <div class="relative mr-3">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Contact" class="h-8 w-8 rounded-full object-cover">
+                            <div class="online-indicator"></div>
+                        </div>
+                        <span>David Miller</span>
+                    </div>
+                    <div class="contact flex items-center p-2 rounded-md cursor-pointer">
+                        <div class="relative mr-3">
+                            <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Contact" class="h-8 w-8 rounded-full object-cover">
+                        </div>
+                        <span>Lisa Brown</span>
+                    </div>
+                    <div class="contact flex items-center p-2 rounded-md cursor-pointer">
+                        <div class="relative mr-3">
+                            <img src="https://randomuser.me/api/">
+                        </div>
+                    </div>
+</body>
+</html>
